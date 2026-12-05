@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9e8ff">
+<meta name="description" content="Fail Ai — твой AI-пространство. Общайся, придумывай и создавай.">
+<title>Fail Ai — твой AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=Press+Start+2P&family=Unbounded:wght@700;800;900&display=swap');
+:root{
+ --ink:#14163a;--blue:#1b7bff;--pink:#ff3fa4;--lime:#c6ff3d;
+ --glass:rgba(255,255,255,.48);--line:rgba(255,255,255,.82);
+ --shadow:0 18px 55px rgba(67,105,190,.16);
+ --mx:50%;--my:50%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Golos Text',system-ui,sans-serif;background:linear-gradient(135deg,#c4f1ff 0%,#d9cfff 36%,#ffd0ee 70%,#fff0c8 100%);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #1b7bff;outline-offset:4px}
+.ambient{position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none}
+.orb{position:absolute;width:42vw;height:42vw;max-width:620px;max-height:620px;border-radius:50%;filter:blur(70px);opacity:.43;animation:float 18s ease-in-out infinite alternate}
+.orb.one{background:#75e8ff;left:-10%;top:-12%}
+.orb.two{background:#ff8bc9;right:-12%;top:3%;animation-delay:-5s}
+.orb.three{background:#c6ff3d;left:34%;top:42%;animation-delay:-9s}
+.orb.four{background:#a78bff;right:15%;bottom:-25%;animation-delay:-13s}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)}
+@keyframes float{to{transform:translate3d(5vw,4vh,0) scale(1.08)}}
+.ticker{height:30px;background:#14163a;color:var(--lime);display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:9px 'Press Start 2P',monospace;letter-spacing:.3px}
+.ticker-track{display:flex;gap:34px;min-width:max-content;animation:marquee 28s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+.topbar{position:sticky;top:12px;z-index:20;margin:16px auto 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:24px}
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.26));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 14px 40px rgba(68,111,190,.13);backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7)}
+.glass:before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;background:conic-gradient(from 25deg,rgba(255,255,255,.9),rgba(95,208,255,.55),rgba(255,117,199,.5),rgba(255,240,153,.55),rgba(133,255,220,.5),rgba(255,255,255,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.72}
+.glass:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 65%);pointer-events:none;opacity:.8}
+.nav>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:900;letter-spacing:-.7px}
+.brand-mark{width:30px;height:30px;border-radius:11px;background:linear-gradient(145deg,#fff,#8bdfff 48%,#9d8aff);display:grid;place-items:center;box-shadow:inset 0 1px 3px #fff,0 5px 12px #779fe866;font-size:18px}
+.brand span:last-child{font-family:'Unbounded',sans-serif;font-size:14px}
+.navlinks{display:flex;gap:22px;font-size:13px;font-weight:700}
+.navlinks a{text-decoration:none;opacity:.75}.navlinks a:hover{opacity:1;color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.pill{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.5);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.pill:hover{transform:translateY(-1px)}
+.aqua{position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.95);border-radius:999px;padding:12px 19px;background:linear-gradient(180deg,#fff 0%,#c9f5ff 22%,#76c9ff 53%,#378cff 100%);box-shadow:inset 0 2px 2px #fff, inset 0 -3px 5px #1764d5,0 8px 18px #3e8bdf55;color:#10245c;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,filter .18s}
+.aqua:before{content:"";position:absolute;z-index:-1;left:7px;right:7px;top:4px;height:42%;border-radius:999px;background:linear-gradient(#ffffffd9,#ffffff08)}
+.aqua:hover{transform:translateY(-2px);filter:saturate(1.15)}
+.aqua:active{transform:translateY(1px)}
+.aqua.pink{background:linear-gradient(180deg,#fff 0%,#ffd5ef 22%,#ff91ce 55%,#ed55ad 100%);box-shadow:inset 0 2px 2px #fff,inset 0 -3px 5px #c52a85,0 8px 18px #ec60ad55}
+.hero{padding:76px 0 64px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffffc9;background:#ffffff75;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;box-shadow:0 6px 20px #719ce522}
+.pulse{width:7px;height:7px;border-radius:50%;background:#48d69a;box-shadow:0 0 0 4px #48d69a25}
+h1{font:900 clamp(42px,7vw,78px)/1.08 'Unbounded',sans-serif;letter-spacing:-4px;margin:22px 0 16px;color:#eafaff;background:linear-gradient(180deg,#fff 0%,#b7edff 28%,#203a78 49%,#8bdcff 65%,#fff 88%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #26396e;filter:drop-shadow(0 2px 0 #15245a) drop-shadow(0 5px 0 rgba(28,66,125,.3));position:relative}
+h1:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffb8 48%,transparent 59%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,55%{background-position:150% 0}80%,100%{background-position:-80% 0}}
+.hero-copy{font-size:17px;line-height:1.65;max-width:510px;color:#35395e;margin:0 0 25px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #ffffffd9;background:#ffffff68;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;box-shadow:0 7px 18px #6b8fc522;cursor:pointer}
+.secondary:hover{background:#ffffffa8;transform:translateY(-2px)}
+.hero-note{font-size:11px;color:#505477;margin-top:18px}
+.visual{position:relative;min-width:0}
+.window{border-radius:28px;overflow:hidden;transform:rotate(1deg)}
+.window-head{height:48px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffffa6;background:#ffffff45;position:relative;z-index:1}
+.window-dots{display:flex;gap:6px}.dot{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 1px 2px #fff,0 1px 3px #253c6b44}.dot:nth-child(1){background:#ff719c}.dot:nth-child(2){background:#ffd45e}.dot:nth-child(3){background:#68dfa5}
+.window-label{font:8px 'Press Start 2P';color:#555a80}
+.code-area{background:linear-gradient(145deg,#151a40,#20295d);padding:22px 22px 25px;color:#e5f4ff;position:relative;z-index:1;min-height:210px}
+.code-top{font:9px 'Press Start 2P';color:#91a9e7;margin-bottom:16px}
+.code-line{font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code-line .key{color:#8fe5ff}.code-line .str{color:#ffc4e7}.code-line .val{color:#d5ff80}
+.sticker{position:absolute;right:-22px;bottom:-37px;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;z-index:3;background:linear-gradient(145deg,#ffffffb8,#c9dcff68);box-shadow:0 12px 30px #6c83c644;backdrop-filter:blur(14px);border:1px solid white}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sticker-star{font-size:42px;color:#fff;text-shadow:0 2px 10px #6689df}
+.spark{position:absolute;color:#fff;text-shadow:0 0 12px #fff,0 0 22px #75bfff;animation:twinkle 2.8s ease-in-out infinite}
+.spark.s1{top:-22px;right:16%;font-size:26px}.spark.s2{bottom:20%;left:-24px;font-size:20px;animation-delay:-1s}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.75) rotate(25deg)}}
+.orb-ball{position:absolute;left:-32px;bottom:-64px;width:82px;height:82px;border-radius:38% 62% 56% 44% / 43% 40% 60% 57%;background:radial-gradient(circle at 30% 25%,#fff 0 5%,#ffffffb8 12%,#9de9ff9c 34%,#ff9bdf7d 60%,#9c8bff9c);border:1px solid #ffffffd9;box-shadow:inset -8px -9px 20px #6c8fe955,0 12px 30px #638de955;backdrop-filter:blur(10px);cursor:grab;touch-action:none;z-index:4;animation:morph 7s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:60% 40% 42% 58% / 55% 61% 39% 45%;transform:rotate(18deg)}}
+.section{padding:58px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.kicker{font:9px 'Press Start 2P';color:#58608d;letter-spacing:.3px}
+h2{font:800 clamp(26px,4vw,40px)/1.15 'Unbounded',sans-serif;letter-spacing:-1.6px;margin:10px 0 0}
+.section-desc{max-width:370px;color:#555a7c;font-size:13px;line-height:1.55}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{border-radius:25px;padding:21px;min-height:190px;overflow:hidden;position:relative}
+.tile:nth-child(1){grid-column:span 4}.tile:nth-child(2){grid-column:span 2}.tile:nth-child(3){grid-column:span 2}.tile:nth-child(4){grid-column:span 4}
+.tile>*{position:relative;z-index:1}
+.tile h3{font-size:17px;margin:15px 0 7px}.tile p{font-size:12px;line-height:1.55;color:#555a7b;max-width:390px;margin:0}
+.gem{width:62px;height:42px;border-radius:13px;display:grid;place-items:center;font:7px 'Press Start 2P';color:#fff;text-shadow:0 1px 4px #34426b;box-shadow:inset 0 2px 4px #ffffffc9,0 8px 18px #5d82ba44;border:1px solid #ffffffc9;transform:rotate(-5deg)}
+.gem.blue{background:linear-gradient(135deg,#9af0ff,#377dff)}.gem.pink{background:linear-gradient(135deg,#ffd3ed,#ef63b5)}.gem.lime{background:linear-gradient(135deg,#eaff9b,#83cb36)}.gem.violet{background:linear-gradient(135deg,#e1caff,#8870ed)}
+.tile:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-55px;bottom:-85px;background:radial-gradient(circle,#ffffffa6,transparent 68%)}
+.tile-num{position:absolute;right:18px;top:17px;font:8px 'Press Start 2P';color:#8589aa}
+.assistant-panel{border-radius:32px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.steps{display:grid;gap:17px;margin-top:23px}
+.step{display:flex;gap:13px;align-items:flex-start}
+.step-no{width:29px;height:29px;flex:none;border-radius:10px;display:grid;place-items:center;background:#ffffffa8;border:1px solid white;font:9px 'Press Start 2P';color:#356fcb}
+.step strong{display:block;font-size:14px;margin-bottom:3px}.step small{font-size:12px;color:#5a5e7d;line-height:1.5}
+.demo-card{border-radius:23px;background:#171c43;padding:18px;color:#eef6ff;position:relative;z-index:1;box-shadow:0 14px 30px #243d7444}
+.demo-tag{font:8px 'Press Start 2P';color:#9be9ff}
+.demo-bubble{margin-top:13px;padding:12px 14px;border-radius:15px;background:#ffffff13;font-size:12px;line-height:1.55}
+.demo-bubble.answer{background:#8acbff20;border:1px solid #a8dfff30}
+.demo-foot{display:flex;align-items:center;gap:7px;color:#b8c5ed;font-size:10px;margin-top:14px}
+.chat-section{padding:54px 0 70px}
+.chat-shell{border-radius:30px;overflow:hidden;min-height:540px;display:grid;grid-template-columns:230px 1fr;position:relative}
+.sidebar{padding:17px;background:#ffffff45;border-right:1px solid #ffffffa3;position:relative;z-index:2}
+.new-chat{width:100%;border:1px solid #ffffffd9;border-radius:14px;padding:11px;background:#ffffff9c;font-weight:800;font-size:12px;cursor:pointer;text-align:left}
+.side-label{font:8px 'Press Start 2P';color:#73799d;margin:22px 0 11px}
+.history-list{display:grid;gap:6px}
+.history-item{width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:11px;font-size:11px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-item:hover,.history-item.active{background:#ffffff9c}
+.side-bottom{position:absolute;bottom:15px;left:15px;right:15px;font-size:10px;color:#73799d}
+.chat-main{display:flex;flex-direction:column;min-width:0;position:relative;z-index:1}
+.chat-top{padding:16px 20px;border-bottom:1px solid #ffffff9b;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chat-title{font-weight:900;font-size:14px}.chat-sub{font-size:10px;color:#6b7194;margin-top:2px}
+.chat-tools{display:flex;gap:7px}
+.icon-btn{width:34px;height:34px;border-radius:11px;border:1px solid #ffffffc9;background:#ffffff80;cursor:pointer;font-size:15px}
+.messages{flex:1;min-height:300px;max-height:470px;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px;scrollbar-color:#9bbbe8 transparent}
+.welcome{text-align:center;margin:auto;max-width:420px;padding:22px}
+.welcome-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:20px;background:linear-gradient(145deg,#fff,#a8e8ff,#c8baff);display:grid;place-items:center;font-size:28px;box-shadow:inset 0 2px 4px white,0 10px 25px #7294d744}
+.welcome h3{font:800 21px 'Unbounded';margin:0 0 9px}.welcome p{font-size:12px;color:#666b8c;line-height:1.6;margin:0 0 17px}
+.suggestions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.suggest{border:1px solid #ffffffd9;background:#ffffff8c;border-radius:999px;padding:8px 11px;font-size:10px;cursor:pointer}
+.message{max-width:min(82%,560px);padding:12px 15px;border-radius:17px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;position:relative;z-index:1}
+.message.user{align-self:flex-end;background:linear-gradient(135deg,#d9f7ff,#c4d9ff);border:1px solid #fff;box-shadow:0 5px 14px #789de522;border-bottom-right-radius:5px}
+.message.ai{align-self:flex-start;background:#ffffffb5;border:1px solid #ffffffd9;box-shadow:0 5px 14px #789de522;border-bottom-left-radius:5px}
+.message-meta{font-size:9px;color:#73799b;margin-top:5px}
+.typing{font-size:11px;color:#6b7194;padding:0 22px 10px;display:none}
+.composer-wrap{padding:13px 17px 17px;border-top:1px solid #ffffff9b}
+.composer{display:flex;align-items:flex-end;gap:9px;padding:9px;border-radius:19px;background:#ffffffad;border:1px solid white;box-shadow:inset 0 1px 4px #839cc522}
+#prompt{flex:1;min-width:0;max-height:130px;resize:none;border:0;outline:0;background:transparent;padding:7px 8px;color:var(--ink);font-size:13px;line-height:1.45}
+#prompt::placeholder{color:#8589a7}
+.send{width:39px;height:39px;flex:none;border:1px solid white;border-radius:13px;background:linear-gradient(145deg,#9deaff,#388aff);box-shadow:inset 0 1px 2px white,0 5px 12px #5a91d755;color:#14265a;font-size:17px;font-weight:900;cursor:pointer}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.composer-hint{text-align:center;font-size:9px;color:#777c9a;margin-top:8px}
+footer{padding:25px 0 35px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-copy{font-size:11px;color:#5d6285;line-height:1.6}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge88{width:88px;height:31px;border:1px solid #ffffff;background:linear-gradient(135deg,#1c275a,#5876bc);display:grid;place-items:center;color:#d9f8ff;font:7px 'Press Start 2P';box-shadow:inset 0 1px 3px #ffffff88,0 4px 10px #465d9833}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#171c43;color:white;padding:11px 16px;border-radius:13px;font-size:12px;z-index:99;transition:opacity .2s,transform .2s;box-shadow:0 10px 30px #243d7455}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-only{display:none}
+@media(max-width:760px){
+ .wrap{width:min(100% - 26px,600px)}
+ .navlinks{display:none}.mobile-only{display:inline-flex}
+ .hero{grid-template-columns:1fr;gap:45px;padding:55px 0 50px}
+ .hero-copy{font-size:15px}.visual{margin:0 16px 18px}
+ .section{padding:42px 0}.section-head{display:block}.section-desc{margin-top:12px}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tile:nth-child(n){grid-column:span 1;min-height:195px;padding:16px}
+ .tile:nth-child(1),.tile:nth-child(4){grid-column:span 2}
+ .assistant-panel{grid-template-columns:1fr;padding:22px;gap:24px}
+ .chat-shell{grid-template-columns:1fr;min-height:600px}
+ .sidebar{display:none}
+ .messages{max-height:430px}
+ .chat-section{padding:36px 0 50px}
+}
+@media(max-width:420px){
+ .ticker{font-size:8px}
+ .wrap{width:calc(100% - 22px)}
+ .nav{padding:8px 10px}.brand span:last-child{font-size:12px}
+ .nav-actions .pill{padding:8px 10px}
+ h1{letter-spacing:-2.7px;font-size:clamp(38px,12vw,52px)}
+ .hero{padding-top:45px}
+ .hero-buttons>*{flex:1}
+ .visual{margin-left:7px;margin-right:7px}
+ .code-area{padding:18px 15px}.code-line{font-size:10px}
+ .sticker{width:90px;height:90px;right:-12px;bottom:-28px}
+ .sticker-star{font-size:34px}
+ .orb-ball{width:62px;height:62px;left:-20px}
+ .tile:nth-child(n){min-height:180px;padding:14px}
+ .tile h3{font-size:15px}.tile p{font-size:11px}
+ .chat-top{padding:13px}
+ .messages{padding:14px}
+ .message{max-width:90%;font-size:12px}
+ .composer-wrap{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+ <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div><div class="orb four"></div><div class="grid-bg"></div>
+</div>
+<div class="ticker" aria-label="Новости Fail Ai"><div class="ticker-track">
+ <span>✦ FAIL AI — YOUR DIGITAL SPACE ✦ ИДЕИ СТАНОВЯТСЯ РЕАЛЬНОСТЬЮ ✦ THINK DIFFERENT ✦</span>
+ <span>✦ FAIL AI — YOUR DIGITAL SPACE ✦ ИДЕИ СТАНОВЯТСЯ РЕАЛЬНОСТЬЮ ✦ THINK DIFFERENT ✦</span>
+</div></div>
+<header class="topbar wrap">
+ <nav class="nav glass" aria-label="Главная навигация">
+  <a class="brand" href="#home"><span class="brand-mark">✳</span><span>Fail Ai</span></a>
+  <div class="navlinks"><a href="#features">Возможности</a><a href="#about">Как работает</a><a href="#chat">Чат</a></div>
+  <div class="nav-actions"><button class="pill" id="themeBtn" type="button" aria-label="Переключить оформление">◐</button><a class="aqua" href="#chat">Открыть чат <span>↗</span></a></div>
+ </nav>
+</header>
+
+<main id="home">
+<section class="hero wrap">
+ <div>
+  <div class="eyebrow"><span class="pulse"></span> ТВОЙ AI-ПОМОЩНИК · ONLINE</div>
+  <h1>Fail Ai</h1>
+  <p class="hero-copy">Не просто чат. Твоё пространство для идей, кода, учёбы и творчества. Спроси — и начни создавать.</p>
+  <div class="hero-buttons"><a class="aqua" href="#chat">✦ Начать общение</a><a class="secondary" href="https://t.me/coder_webb" target="_blank" rel="noopener noreferrer">Наш Telegram ↗</a></div>
+  <p class="hero-note">✧ Просто напиши, что у тебя на уме. Остальное — первый шаг.</p>
+ </div>
+ <div class="visual">
+  <span class="spark s1">✦</span><span class="spark s2">✧</span>
+  <div class="window glass">
+   <div class="window-head"><div class="window-dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><span class="window-label">AI FAIL / CORE</span><span style="font-size:11px;color:#5d6693">✧ v 1.0</span></div>
+   <div class="code-area">
+    <div class="code-top">// привет, интернет ✦</div>
+    <div class="code-line"><span class="key">const</span> failAi = {</div>
+    <div class="code-line">  <span class="key">название</span>: <span class="str">"Fail Ai"</span>,</div>
+    <div class="code-line">  <span class="key">сообщество</span>: <span class="str">"t.me/coder_webb"</span>,</div>
+    <div class="code-line">  <span class="key">идеи</span>: <span class="val">"без границ"</span>,</div>
+    <div class="code-line">  <span class="key">режим</span>: <span class="val">"создавать ✦"</span></div>
+    <div class="code-line">};</div>
+   </div>
+  </div>
+  <div class="sticker glass" aria-label="Fail Ai — create your own world">
+   <svg viewBox="0 0 116 116" aria-hidden="true"><defs><path id="circlePath" d="M58,58 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs><text fill="#52628f" font-size="7.5" font-family="Press Start 2P"><textPath href="#circlePath">FAIL AI ✦ CREATE YOUR WORLD ✦ </textPath></text></svg>
+   <span class="sticker-star">✦</span>
+  </div>
+  <div class="orb-ball" id="orbBall" role="img" aria-label="Перетаскиваемый стеклянный шар"></div>
+ </div>
+</section>
+
+<section class="section wrap" id="features">
+ <div class="section-head"><div><div class="kicker">01 / WHAT'S INSIDE</div><h2>Что внутри?</h2></div><p class="section-desc">Инструменты, которые помогают быстрее переходить от мысли к результату.</p></div>
+ <div class="bento">
+  <article class="tile glass"><span class="tile-num">01 — 04</span><div class="gem blue">IDEA</div><h3>Идеи и тексты</h3><p>Придумывай концепции, пиши посты, сценарии, описания и находи свежий взгляд на привычные вещи.</p></article>
+  <article class="tile glass"><span class="tile-num">02</span><div class="gem pink">CODE</div><h3>Помощь с кодом</h3><p>Разбирайся в HTML, CSS, JavaScript и ищи ошибки в проектах.</p></article>
+  <article class="tile glass"><span class="tile-num">03</span><div class="gem lime">LEARN</div><h3>Обучение</h3><p>Понятные объяснения сложных тем и помощь с новыми навыками.</p></article>
+  <article class="tile glass"><span class="tile-num">04</span><div class="gem violet">CREATE</div><h3>Творчество</h3><p>Развивай задумки, создавай промпты, планируй проекты и экспериментируй.</p></article>
+ </div>
+</section>
+
+<section class="section wrap" id="about">
+ <div class="assistant-panel glass">
+  <div>
+   <div class="kicker">02 / HOW IT WORKS</div><h2>Что умеет<br>твой AI?</h2>
+   <div class="steps">
+    <div class="step"><span class="step-no">01</span><div><strong>Слушает задачу</strong><small>Опиши вопрос обычными словами — не нужны специальные команды.</small></div></div>
+    <div class="step"><span class="step-no">02</span><div><strong>Разбирает контекст</strong><small>Помогает структурировать мысль и подобрать решение.</small></div></div>
+    <div class="step"><span class="step-no">03</span><div><strong>Помогает двигаться дальше</strong><small>Получай идеи, объяснения и варианты, которые можно развивать.</small></div></div>
+   </div>
+   <div style="margin-top:22px"><a class="aqua pink" href="#chat">Попробовать Fail Ai ✦</a></div>
+  </div>
+  <div class="demo-card">
+   <div class="demo-tag">✦ MINI PREVIEW</div>
+   <div class="demo-bubble">Привет! Помоги придумать идею для сайта.</div>
+   <div class="demo-bubble answer">Конечно! Давай начнём с цели сайта, его аудитории и настроения дизайна. Затем соберём структуру и визуальную концепцию ✨</div>
+   <div class="demo-foot"><span class="pulse"></span> Пример диалога · демонстрация</div>
+  </div>
+ </div>
+</section>
+
+<section class="chat-section wrap" id="chat">
+ <div class="section-head"><div><div class="kicker">03 / YOUR WORKSPACE</div><h2>Поговорим?</h2></div><p class="section-desc">Твой личный уголок для вопросов и экспериментов.</p></div>
+ <div class="chat-shell glass">
+  <aside class="sidebar">
+   <button class="new-chat" id="newChat">＋ Новый диалог</button>
+   <div class="side-label">ИСТОРИЯ</div>
+   <div class="history-list" id="historyList"></div>
+   <div class="side-bottom">✦ Fail Ai · твои диалоги хранятся в этом браузере</div>
+  </aside>
+  <section class="chat-main" aria-label="Чат с Fail Ai">
+   <div class="chat-top">
+    <div><div class="chat-title">✳ Fail Ai <span style="color:#47b88a;font-size:10px">●</span></div><div class="chat-sub" id="chatStatus">Демонстрационный режим</div></div>
+    <div class="chat-tools"><button class="icon-btn" id="exportBtn" title="Скачать переписку" aria-label="Скачать переписку">⇩</button><button class="icon-btn" id="clearBtn" title="Очистить диалог" aria-label="Очистить диалог">⌫</button></div>
+   </div>
+   <div class="messages" id="messages" aria-live="polite">
+    <div class="welcome" id="welcome">
+     <div class="welcome-icon">✳</div><h3>С чего начнём?</h3>
+     <p>Напиши вопрос или выбери идею ниже. Сейчас включён локальный демонстрационный режим.</p>
+     <div class="suggestions">
+      <button class="suggest" data-prompt="Придумай идею для современного сайта">✦ Идея для сайта</button>
+      <button class="suggest" data-prompt="Объясни, как работает HTML и CSS">⌘ Изучить код</button>
+      <button class="suggest" data-prompt="Помоги составить план моего проекта">☷ План проекта</button>
+     </div>
+    </div>
+   </div>
+   <div class="typing" id="typing">Fail Ai формулирует ответ…</div>
+   <div class="composer-wrap">
+    <form class="composer" id="chatForm">
+     <textarea id="prompt" rows="1" maxlength="4000" placeholder="Напиши сообщение..." aria-label="Твоё сообщение"></textarea>
+     <button class="send" id="sendBtn" type="submit" aria-label="Отправить сообщение">↑</button>
+    </form>
+    <div class="composer-hint">Enter — отправить · Shift + Enter — новая строка · до 4000 символов</div>
+   </div>
+  </section>
+ </div>
+</section>
+</main>
+
+<footer class="wrap">
+ <div class="footer-inner">
+  <div class="footer-copy"><strong style="font:800 13px Unbounded">Fail Ai ✳</strong><br>Создано для идей, которые не хотят стоять на месте.<br>© <span id="year"></span> Fail Ai</div>
+  <div class="badges"><div class="badge88">FAIL AI<br>Y2K WEB</div><div class="badge88">MADE WITH<br>✦ IDEAS</div><div class="badge88">NO LIMITS<br>ONLINE</div></div>
+  <a class="secondary" href="https://t.me/coder_webb" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+ 'use strict';
+ const $ = (s, root=document) => root.querySelector(s);
+ const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+ const STORAGE_KEY = 'failai_chats_v1';
+ const VISIT_KEY = 'failai_visits_v1';
+ const MAX_CHATS = 30;
+ const MAX_MESSAGES = 100;
+ const now = () => new Date().toISOString();
+ const makeId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2);
+ let chats = [];
+ let activeId = null;
+ let busy = false;
+ let toastTimer;
+
+ function safeLoad(){
+  try{
+   const raw = localStorage.getItem(STORAGE_KEY);
+   const parsed = raw ? JSON.parse(raw) : [];
+   if(!Array.isArray(parsed)) return [];
+   return parsed.filter(c => c && typeof c.id==='string' && Array.isArray(c.messages))
+    .slice(0,MAX_CHATS).map(c=>({
+      id:c.id, title:typeof c.title==='string'?c.title.slice(0,70):'Новый диалог',
+      updated:typeof c.updated==='string'?c.updated:now(),
+      messages:c.messages.filter(m=>m && ['user','ai'].includes(m.role) && typeof m.text==='string')
+       .slice(-MAX_MESSAGES).map(m=>({role:m.role,text:m.text.slice(0,4000),time:typeof m.time==='string'?m.time:now()}))
+    }));
+  }catch(e){ console.warn('Fail Ai: история недоступна',e); return []; }
+ }
+ function persist(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(chats.slice(0,MAX_CHATS)));}
+  catch(e){notify('Не удалось сохранить историю. Возможно, память браузера заполнена.');}
+ }
+ function current(){return chats.find(c=>c.id===activeId)||null;}
+ function createChat(){
+  const c={id:makeId(),title:'Новый диалог',updated:now(),messages:[]};
+  chats.unshift(c);chats=chats.slice(0,MAX_CHATS);activeId=c.id;persist();render();$('#prompt').focus();
+ }
+ function notify(text){
+  const el=$('#toast');el.textContent=text;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+ }
+ function formatTime(iso){
+  try{return new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date(iso));}
+  catch{return '';}
+ }
+ function renderHistory(){
+  const list=$('#historyList');list.replaceChildren();
+  chats.forEach(c=>{
+   const b=document.createElement('button');b.type='button';b.className='history-item'+(c.id===activeId?' active':'');
+   b.textContent=c.title;b.title=c.title;b.addEventListener('click',()=>{activeId=c.id;render();});
+   list.append(b);
+  });
+ }
+ function renderMessages(){
+  const box=$('#messages');box.replaceChildren();
+  const c=current();
+  if(!c || !c.messages.length){
+   const welcome=$('#welcome').cloneNode(true);welcome.style.display='block';box.append(welcome);
+   $$('.suggest',welcome).forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.prompt||'')));
+   return;
+  }
+  c.messages.forEach(m=>{
+   const wrap=document.createElement('div');wrap.className='message '+m.role;
+   wrap.textContent=m.text;
+   const meta=document.createElement('div');meta.className='message-meta';meta.textContent=(m.role==='user'?'Ты':'Fail Ai')+' · '+formatTime(m.time);
+   wrap.append(meta);box.append(wrap);
+  });
+  box.scrollTop=box.scrollHeight;
+ }
+ function render(){
+  renderHistory();renderMessages();
+  const c=current();
+  $('#chatStatus').textContent=c&&c.messages.length?'Локальная история диалога':'Демонстрационный режим';
+ }
+ function addMessage(role,text){
+  const c=current();if(!c)return;
+  c.messages.push({role,text,time:now()});c.messages=c.messages.slice(-MAX_MESSAGES);
+  c.updated=now();
+  if(role==='user' && c.title==='Новый диалог')c.title=text.replace(/\s+/g,' ').slice(0,36)+(text.length>36?'…':'');
+  chats.sort((a,b)=>b.updated.localeCompare(a.updated));
+  persist();render();
+ }
+ function localReply(input){
+  const q=input.toLowerCase();
+  if(/привет|здравствуй|хай|hello/.test(q))return 'Привет! ✦ Я Fail Ai — демонстрационный помощник. Могу помочь придумать идею, разобрать код или составить план. Что будем создавать?';
+  if(/html|css|javascript|код|сайт|сверст/.test(q))return 'Давай разберём это по шагам! ✧\\n\\n1. Сначала определим, что должен делать проект.\\n2. Разделим задачу на небольшие части.\\n3. Реализуем и проверим каждую часть.\\n\\nЭто локальный демонстрационный ответ. Чтобы получать полноценные ответы ИИ, подключи модель через собственный серверный API — ключ нельзя помещать в этот HTML.';
+  if(/иде|придум|концепц|дизайн/.test(q))return 'Вот хороший старт: придумай одну главную функцию, вокруг которой строится весь проект. Затем выбери визуальный характер, собери 3–4 ключевых экрана и сделай первый рабочий прототип. ✦\\n\\nЕсли расскажешь тему и аудиторию, помогу развить концепцию. Сейчас это демонстрационный режим, а не подключённая языковая модель.';
+  if(/план|проект|начать/.test(q))return 'Предлагаю такой план:\\n\\n01. Сформулировать цель и аудиторию.\\n02. Выписать обязательные функции.\\n03. Нарисовать структуру экранов.\\n04. Собрать минимальную версию.\\n05. Проверить на телефоне и компьютере.\\n06. Исправить ошибки и опубликовать.\\n\\nМожем пройти каждый этап вместе. ✧';
+  if(/спасибо/.test(q))return 'Всегда пожалуйста! ✦ Продолжим, когда будешь готов.';
+  return 'Я получил твоё сообщение: «'+input.slice(0,220)+'»\\n\\nСейчас Fail Ai работает в демонстрационном режиме и не подключён к настоящей ИИ-модели. Интерфейс, история и отправка сообщений работают локально. Для реальных ответов нужно подключить API через сервер, не раскрывая секретный ключ в браузере.';
+ }
+ async function sendMessage(text){
+  if(busy)return;
+  const value=String(text||'').trim();
+  if(!value)return;
+  if(value.length>4000){notify('Сообщение слишком длинное.');return;}
+  if(!current())createChat();
+  $('#prompt').value='';
+  $('#prompt').style.height='auto';
+  addMessage('user',value);
+  busy=true;$('#sendBtn').disabled=true;$('#typing').style.display='block';
+  try{
+   // DEMO: replace localReply with a POST to your own backend endpoint.
+   await new Promise(resolve=>setTimeout(resolve,450));
+   addMessage('ai',localReply(value));
+  }catch(err){console.error(err);addMessage('ai','Не удалось получить ответ. Попробуй ещё раз.');}
+  finally{busy=false;$('#sendBtn').disabled=false;$('#typing').style.display='none';$('#prompt').focus();}
+ }
+ function exportChat(){
+  const c=current();if(!c||!c.messages.length){notify('В этом диалоге пока нет сообщений.');return;}
+  const body=c.messages.map(m=>(m.role==='user'?'Ты':'Fail Ai')+' ('+formatTime(m.time)+'):\n'+m.text).join('\n\n');
+  const blob=new Blob(['Fail Ai — '+c.title+'\n\n'+body],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='fail-ai-dialog.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+ }
+ function clearChat(){
+  const c=current();if(!c||!c.messages.length){notify('Диалог уже пустой.');return;}
+  if(!window.confirm('Очистить сообщения этого диалога?'))return;
+  c.messages=[];c.title='Новый диалог';c.updated=now();persist();render();notify('Диалог очищен.');
+ }
+ $('#chatForm').addEventListener('submit',e=>{e.preventDefault();sendMessage($('#prompt').value);});
+ $('#prompt').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#chatForm').requestSubmit();}
+ });
+ $('#prompt').addEventListener('input',e=>{
+  e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,130)+'px';
+ });
+ $('#newChat').addEventListener('click',createChat);
+ $('#clearBtn').addEventListener('click',clearChat);
+ $('#exportBtn').addEventListener('click',exportChat);
+ $$('.suggest').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.prompt||'')));
+ $('#year').textContent=new Date().getFullYear();
+
+ // Visit counter (stored locally; no tracking server).
+ try{const visits=Math.max(0,Number(localStorage.getItem(VISIT_KEY))||0)+1;localStorage.setItem(VISIT_KEY,String(visits));}
+ catch(e){/* storage may be disabled */}
+ chats=safeLoad();activeId=chats[0]?.id||null;
+ if(!activeId){const c={id:makeId(),title:'Новый диалог',updated:now(),messages:[]};chats=[c];activeId=c.id;persist();}
+ render();
+
+ // Glass pointer highlight follows pointer only on devices with a fine pointer.
+ if(window.matchMedia('(pointer:fine)').matches){
+  $$('.glass').forEach(el=>el.addEventListener('pointermove',e=>{
+   const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true}));
+ }
+ // Draggable decorative glass orb; bounded to its original visual area.
+ const ball=$('#orbBall');let drag=null;
+ ball.addEventListener('pointerdown',e=>{
+  drag={x:e.clientX,y:e.clientY,dx:0,dy:0};ball.setPointerCapture(e.pointerId);ball.style.cursor='grabbing';ball.style.animation='none';
+ });
+ ball.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  drag.dx=Math.max(-90,Math.min(90,drag.dx+e.clientX-drag.x));
+  drag.dy=Math.max(-65,Math.min(65,drag.dy+e.clientY-drag.y));
+  drag.x=e.clientX;drag.y=e.clientY;
+  ball.style.transform=`translate(${drag.dx}px,${drag.dy}px) rotate(${drag.dx/5}deg)`;
+ });
+ const stopDrag=()=>{if(!drag)return;drag=null;ball.style.cursor='grab';ball.style.animation='morph 7s ease-in-out infinite alternate';};
+ ball.addEventListener('pointerup',stopDrag);ball.addEventListener('pointercancel',stopDrag);
+
+ // Optional visual theme toggle without changing layout or stored conversations.
+ let alternate=false;
+ $('#themeBtn').addEventListener('click',()=>{
+  alternate=!alternate;
+  document.body.style.background=alternate
+   ?'linear-gradient(135deg,#c9dcff 0%,#d8d0ff 42%,#f8d7f0 100%)'
+   :'linear-gradient(135deg,#c4f1ff 0%,#d9cfff 36%,#ffd0ee 70%,#fff0c8 100%)';
+  notify(alternate?'Переливы изменены ✦':'Исходная палитра восстановлена ✦');
+ });
+})();
+</script>
+</body>
+</html>
